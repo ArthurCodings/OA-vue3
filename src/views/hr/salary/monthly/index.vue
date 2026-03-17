@@ -86,6 +86,23 @@
       <el-table-column label="应发合计" align="center" prop="totalSalary" width="100">
         <template #default="{ row }">¥{{ (row.totalSalary ?? 0).toFixed(2) }}</template>
       </el-table-column>
+      <el-table-column label="五险" align="center" prop="socialInsurance" width="80">
+        <template #default="{ row }">¥{{ (row.socialInsurance ?? row.social_insurance ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="公积金" align="center" prop="housingFund" width="80">
+        <template #default="{ row }">¥{{ (row.housingFund ?? row.housing_fund ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="个税" align="center" prop="tax" width="80">
+        <template #default="{ row }">¥{{ (row.tax ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="其他" align="center" prop="other" width="80">
+        <template #default="{ row }">
+          <el-tooltip v-if="row.otherRemark || row.other_remark" :content="row.otherRemark || row.other_remark" placement="top">
+            <span>¥{{ (row.other ?? 0).toFixed(2) }}</span>
+          </el-tooltip>
+          <span v-else>¥{{ (row.other ?? 0).toFixed(2) }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="状态" align="center" prop="status" width="90">
         <template #default="{ row }">
           <el-tag :type="statusTag(row.status)">{{ statusLabel(row.status) }}</el-tag>
@@ -158,6 +175,13 @@
         <el-descriptions-item label="提成">¥{{ (detailRow.commission ?? 0).toFixed(2) }}</el-descriptions-item>
         <el-descriptions-item label="补贴">¥{{ (detailRow.allowance ?? 0).toFixed(2) }}</el-descriptions-item>
         <el-descriptions-item label="全勤奖">¥{{ (detailRow.fullAttendanceBonus ?? 0).toFixed(2) }}</el-descriptions-item>
+        <el-descriptions-item label="五险">¥{{ (detailRow.socialInsurance ?? detailRow.social_insurance ?? 0).toFixed(2) }}</el-descriptions-item>
+        <el-descriptions-item label="公积金">¥{{ (detailRow.housingFund ?? detailRow.housing_fund ?? 0).toFixed(2) }}</el-descriptions-item>
+        <el-descriptions-item label="个税">¥{{ (detailRow.tax ?? 0).toFixed(2) }}</el-descriptions-item>
+        <el-descriptions-item label="其他">¥{{ (detailRow.other ?? 0).toFixed(2) }}</el-descriptions-item>
+        <el-descriptions-item label="其他说明" v-if="detailRow.otherRemark || detailRow.other_remark">
+          {{ detailRow.otherRemark || detailRow.other_remark }}
+        </el-descriptions-item>
         <el-descriptions-item label="应发合计">¥{{ (detailRow.totalSalary ?? 0).toFixed(2) }}</el-descriptions-item>
         <el-descriptions-item label="状态">{{ statusLabel(detailRow.status) }}</el-descriptions-item>
       </el-descriptions>
@@ -288,6 +312,10 @@ const parseSalaryDetail = (jsonStr: string | null | undefined): SalaryDetailItem
       absentCount: '缺勤天数',
       absentDeduction: '缺勤扣款',
       attendanceDeduction: '考勤扣款合计',
+      socialInsurance: '五险',
+      housingFund: '公积金',
+      tax: '个税',
+      other: '其他',
       totalSalary: '应发合计'
     }
     return Object.entries(data).map(([key, value]) => ({
@@ -304,8 +332,9 @@ const parseSalaryDetail = (jsonStr: string | null | undefined): SalaryDetailItem
 /** 需要显示为金额的字段 */
 const amountFields = [
   'baseSalary', 'positionSalary', 'performance', 'commission', 'allowance',
-  'fullAttendanceBonus', 'dailySalary', 'lateDeduction', 'sickLeaveDeduction',
-  'casualLeaveDeduction', 'absentDeduction', 'attendanceDeduction', 'totalSalary'
+  'fullAttendanceBonus', 'socialInsurance', 'housingFund', 'tax', 'other',
+  'dailySalary', 'lateDeduction', 'sickLeaveDeduction', 'casualLeaveDeduction',
+  'absentDeduction', 'attendanceDeduction', 'totalSalary'
 ]
 
 const isAmountField = (item: string) => amountFields.includes(item)
@@ -423,7 +452,15 @@ const calcDetailLoading = ref(false)
 const calcDetailItems = computed(() => {
   const row = calcDetailRow.value
   if (!row?.salaryDetail) return []
-  return parseSalaryDetail(row.salaryDetail)
+  const items = parseSalaryDetail(row.salaryDetail)
+  const otherRemark = row.otherRemark ?? row.other_remark ?? ''
+  return items.map((it) => {
+    if (it.item === 'other') {
+      const desc = otherRemark ? `杂项扣款 (如:${otherRemark})` : (it.description || '杂项扣款')
+      return { ...it, description: desc }
+    }
+    return it
+  })
 })
 
 const openCalcDetail = async (row: any) => {

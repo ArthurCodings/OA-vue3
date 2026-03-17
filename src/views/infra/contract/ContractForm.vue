@@ -15,12 +15,10 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="合同类型" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择" style="width: 100%">
-              <el-option label="销售合同" :value="1" />
-              <el-option label="采购合同" :value="2" />
-              <el-option label="劳动合同" :value="3" />
-              <el-option label="其他" :value="4" />
+          <el-form-item label="服务类型" prop="serviceType">
+            <el-select v-model="formData.serviceType" placeholder="请选择" style="width: 100%">
+              <el-option label="长期" :value="1" />
+              <el-option label="短期" :value="2" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -216,6 +214,7 @@ const formData = ref<ContractVO & { commissionYearMonth?: number | string }>({
   contractNo: '',
   contractName: '',
   type: 1,
+  serviceType: 1,
   customerName: '',
   amount: 0,
   signDate: '',
@@ -253,7 +252,7 @@ const open = async (type: string, id?: number, sourceId?: number) => {
 
   if (type === 'create' && sourceId) {
     // 多人负责：从源合同预填，负责人和提成比例留空，编号末两位随机
-    dialogTitle.value = '多人负责 - 新增合同'
+    dialogTitle.value = '多人负责 - 新增销售合同'
     formType.value = 'create'
     formLoading.value = true
     try {
@@ -266,6 +265,7 @@ const open = async (type: string, id?: number, sourceId?: number) => {
         contractNo: deriveMultiContractNo(rawNo),
         contractName: data.contractName ?? d.contract_name ?? '',
         type: data.type ?? d.type ?? 1,
+        serviceType: data.serviceType ?? d.service_type ?? 1,
         customerName: data.customerName ?? d.customer_name ?? '',
         amount: data.amount ?? d.amount ?? 0,
         signDate: normalizeDate(data.signDate ?? d.sign_date),
@@ -286,7 +286,7 @@ const open = async (type: string, id?: number, sourceId?: number) => {
     return
   }
 
-  dialogTitle.value = type === 'create' ? '新增合同' : '修改合同'
+  dialogTitle.value = type === 'create' ? '新增销售合同' : '修改销售合同'
   if (id) {
     formLoading.value = true
     try {
@@ -295,6 +295,7 @@ const open = async (type: string, id?: number, sourceId?: number) => {
       formData.value = {
         ...data,
         contractNo: data.contractNo ?? d.contract_no ?? '',
+        serviceType: data.serviceType ?? d.service_type ?? 1,
         responsibleUserId: data.responsibleUserId ?? d.responsible_user_id ?? 0,
         signDate: normalizeDate(data.signDate ?? d.sign_date),
         startDate: normalizeDate(data.startDate ?? d.start_date),
@@ -314,6 +315,7 @@ const resetForm = () => {
     contractNo: '',
     contractName: '',
     type: 1,
+    serviceType: 1,
     customerName: '',
     amount: 0,
     signDate: '',
@@ -342,6 +344,7 @@ const submitForm = async () => {
       data.commissionYearMonth = Number(data.commissionYearMonth) || 0
     }
     if (formType.value === 'create') {
+      data.type = 1
       await ContractApi.createContract(data)
       message.success(t('common.createSuccess'))
     } else {

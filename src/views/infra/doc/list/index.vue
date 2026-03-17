@@ -26,7 +26,7 @@
             <span class="flex items-center justify-between w-full">
               <span>{{ node.label }}</span>
               <span v-if="data.id" class="mr-1">
-                <el-button link type="primary" size="small" @click.stop="openCategoryForm('update', data)" v-hasPermi="['infra:doc:update']">编辑</el-button>
+                <el-button link type="primary" size="small" @click.stop="openCategoryForm('update', data.id)" v-hasPermi="['infra:doc:update']">编辑</el-button>
                 <el-button link type="danger" size="small" @click.stop="handleDeleteCategory(data.id)" v-hasPermi="['infra:doc:update']">删</el-button>
               </span>
             </span>
@@ -246,7 +246,7 @@ const resetQuery = () => {
 
 const categoryFormRef = ref()
 const openCategoryForm = (type: string, id?: number, parentId?: number) => {
-  categoryFormRef.value?.open(type, id, parentId)
+  categoryFormRef.value?.open(type, id ?? undefined, parentId)
 }
 
 const handleDeleteCategory = async (id: number) => {

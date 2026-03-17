@@ -84,7 +84,7 @@ const open = async (type: string, id?: number, parentId?: number) => {
     const flat = flattenTree(tree)
     const item = flat.find((x: any) => x.id === id)
     if (item) {
-      formData.value = { ...item, parentId: item.parentId ?? 0 }
+      formData.value = { ...item, id, parentId: item.parentId ?? 0 }
     }
   } else if (parentId !== undefined) {
     formData.value.parentId = parentId
@@ -100,6 +100,10 @@ const submitForm = async () => {
   await formRef.value?.validate()
   const data = formData.value as any
   if (data.parentId === 0 || data.parentId === undefined) data.parentId = 0
+  if (formType.value === 'update' && !data.id) {
+    message.warning('编辑时缺少分类 ID，请刷新后重试')
+    return
+  }
   if (formType.value === 'create') {
     await DocApi.createDocCategory(data)
     message.success(t('common.createSuccess'))

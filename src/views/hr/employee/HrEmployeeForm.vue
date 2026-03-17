@@ -152,17 +152,48 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="身份证号" prop="idCard" v-hasPermi="['system:hr-employee:sensitive']">
-            <el-input v-model="formData.idCard" placeholder="请输入身份证号" maxlength="18" />
+          <el-form-item label="银行卡号" prop="bankCardNo">
+            <el-input v-model="formData.bankCardNo" placeholder="请输入银行卡号" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
+          <el-form-item label="开户行" prop="bankName">
+            <el-input v-model="formData.bankName" placeholder="请输入开户行" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="学历" prop="education">
+            <el-input v-model="formData.education" placeholder="如：本科、硕士" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="现居住地" prop="currentAddress">
+            <el-input v-model="formData.currentAddress" placeholder="请输入现居住地" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="户口类型" prop="householdType">
+            <el-input v-model="formData.householdType" placeholder="如：城镇、农村" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="身份证号" prop="idCard" v-hasPermi="['system:hr-employee:sensitive']">
+            <el-input v-model="formData.idCard" placeholder="请输入身份证号" maxlength="18" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="紧急联系人" prop="emergencyContact">
             <el-input v-model="formData.emergencyContact" placeholder="请输入紧急联系人" />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row :gutter="20">
         <el-col :span="12">
           <el-form-item label="紧急联系电话" prop="emergencyPhone">
             <el-input v-model="formData.emergencyPhone" placeholder="请输入紧急联系电话" maxlength="11" />
@@ -216,6 +247,11 @@ const formData = ref<HrEmployeeVO>({
   joinDate: '',
   formalDate: '',
   leaveDate: '',
+  bankCardNo: '',
+  bankName: '',
+  education: '',
+  currentAddress: '',
+  householdType: '',
   idCard: '',
   emergencyContact: '',
   emergencyPhone: '',
@@ -281,6 +317,11 @@ const resetForm = () => {
     joinDate: '',
     formalDate: '',
     leaveDate: '',
+    bankCardNo: '',
+    bankName: '',
+    education: '',
+    currentAddress: '',
+    householdType: '',
     idCard: '',
     emergencyContact: '',
     emergencyPhone: '',

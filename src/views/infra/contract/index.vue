@@ -57,7 +57,7 @@
           @click="openForm('create')"
           v-hasPermi="['infra:contract:update']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> 新增销售合同
         </el-button>
         <el-button
           type="success"

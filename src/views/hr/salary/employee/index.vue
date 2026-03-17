@@ -45,8 +45,23 @@
       <el-table-column label="岗位工资" align="center" prop="positionSalary" width="100">
         <template #default="{ row }">¥{{ (row.positionSalary ?? 0).toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column label="补贴" align="center" prop="allowance" width="100">
+      <el-table-column label="补贴" align="center" prop="allowance" width="90">
         <template #default="{ row }">¥{{ (row.allowance ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="五险" align="center" prop="socialInsurance" width="80">
+        <template #default="{ row }">¥{{ (row.socialInsurance ?? row.social_insurance ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="公积金" align="center" prop="housingFund" width="80">
+        <template #default="{ row }">¥{{ (row.housingFund ?? row.housing_fund ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="个税" align="center" prop="tax" width="80">
+        <template #default="{ row }">¥{{ (row.tax ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="其他" align="center" prop="other" width="80">
+        <template #default="{ row }">¥{{ (row.other ?? 0).toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="其他说明" align="center" prop="otherRemark" min-width="100" show-overflow-tooltip>
+        <template #default="{ row }">{{ row.otherRemark ?? row.other_remark ?? '-' }}</template>
       </el-table-column>
       <el-table-column label="全勤奖" align="center" prop="fullAttendanceAmount" width="90">
         <template #default="{ row }">

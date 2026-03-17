@@ -6,6 +6,8 @@ export interface ContractVO {
   contractNo?: string
   contractName: string
   type: number
+  /** 服务类型：1=长期，2=短期 */
+  serviceType?: number
   customerName?: string
   amount: number
   signDate?: string

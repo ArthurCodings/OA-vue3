@@ -81,8 +81,18 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      const data = await HolidayApi.getHoliday(id)
-      formData.value = { ...data }
+      const data = await HolidayApi.getHoliday(id) as any
+      formData.value = {
+        id: data.id,
+        name: data.name ?? '',
+        holidayDate: data.holidayDate ?? data.holiday_date ?? '',
+        type: data.type ?? 1,
+        year: data.year ?? new Date().getFullYear(),
+        remark: data.remark ?? ''
+      }
+    } catch {
+      message.error('获取节假日详情失败')
+      dialogVisible.value = false
     } finally {
       formLoading.value = false
     }

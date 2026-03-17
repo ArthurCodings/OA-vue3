@@ -90,6 +90,7 @@
 </template>
 <script lang="ts" setup>
 import * as HolidayApi from '@/api/hr/attendance/holiday'
+import HolidayForm from './HolidayForm.vue'
 
 defineOptions({ name: 'HrHoliday' })
 

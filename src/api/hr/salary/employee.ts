@@ -6,6 +6,16 @@ export interface EmployeeSalaryVO {
   baseSalary: number
   positionSalary: number
   allowance: number
+  /** 五险（元） */
+  socialInsurance?: number
+  /** 公积金（元） */
+  housingFund?: number
+  /** 个税（元） */
+  tax?: number
+  /** 其他（元，杂项扣款） */
+  other?: number
+  /** 其他扣款说明（如：餐补扣除） */
+  otherRemark?: string
   /** 个人全勤奖金额（元），0=使用全局配置 */
   fullAttendanceAmount?: number
   effectiveDate: string

@@ -18,6 +18,11 @@ export interface HrEmployeeVO {
   joinDate?: string
   formalDate?: string
   leaveDate?: string
+  bankCardNo?: string
+  bankName?: string
+  education?: string
+  currentAddress?: string
+  householdType?: string
   idCard?: string
   emergencyContact?: string
   emergencyPhone?: string
