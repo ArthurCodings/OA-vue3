@@ -97,7 +97,9 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
     .#{$prefix-cls}__inner {
       display: flex;
       align-items: center;
-      color: var(--top-header-text-color);
+      color: #8f9db5;
+      font-size: 13px;
+      transition: color 0.2s;
 
       &:hover {
         color: var(--el-color-primary);
@@ -107,7 +109,8 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
 
   :deep(.#{$prefix-cls}__item):not(:last-child) {
     .#{$prefix-cls}__inner {
-      color: var(--top-header-text-color);
+      color: #5c6b7a;
+      font-size: 13px;
 
       &:hover {
         color: var(--el-color-primary);
@@ -119,12 +122,20 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
     .#{$prefix-cls}__inner {
       display: flex;
       align-items: center;
-      color: var(--el-text-color-placeholder);
+      color: #1d2129;
+      font-size: 13px;
+      font-weight: 500;
 
       &:hover {
-        color: var(--el-text-color-placeholder);
+        color: #1d2129;
       }
     }
+  }
+
+  // 分隔符样式
+  :deep(.#{$prefix-cls}__separator) {
+    color: #d0d5dd;
+    margin: 0 6px;
   }
 }
 </style>

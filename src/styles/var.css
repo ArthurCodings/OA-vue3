@@ -1,21 +1,21 @@
 :root {
   --login-bg-color: #293146;
 
-  --left-menu-max-width: 200px;
+  --left-menu-max-width: 220px;
 
   --left-menu-min-width: 64px;
 
-  --left-menu-bg-color: #001529;
+  --left-menu-bg-color: #1a2332;
 
-  --left-menu-bg-light-color: #0f2438;
+  --left-menu-bg-light-color: #222d3f;
 
-  --left-menu-bg-active-color: var(--el-color-primary);
+  --left-menu-bg-active-color: #4f6ef7;
 
-  --left-menu-text-color: #bfcbd9;
+  --left-menu-text-color: #8f9db5;
 
-  --left-menu-text-active-color: #fff;
+  --left-menu-text-active-color: #ffffff;
 
-  --left-menu-collapse-bg-active-color: var(--el-color-primary);
+  --left-menu-collapse-bg-active-color: #4f6ef7;
   /* left menu end */
 
   /* logo start */
@@ -48,7 +48,7 @@
 
   --app-content-padding: 20px;
 
-  --app-content-bg-color: #f5f7f9;
+  --app-content-bg-color: #f0f2f5;
 
   --app-footer-height: 50px;
 

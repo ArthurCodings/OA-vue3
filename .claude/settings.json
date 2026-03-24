@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//e/Work/OA/**)",
+      "Bash(python3 \"C:/Users/CJH/.claude/plugins/cache/everything-claude-code/everything-claude-code/1.8.0/skills/continuous-learning-v2/scripts/instinct-cli.py\" projects)",
+      "Read(//c/Users/CJH/.claude/homunculus/**)",
+      "Read(//c/Users/CJH/.claude/skills/**)",
+      "Read(//c/Users/CJH/.claude/**)",
+      "WebSearch",
+      "Bash(pnpm ts:check)",
+      "Bash(where pnpm)",
+      "Bash(npx -y pnpm ts:check)",
+      "Bash(node -e \":*)",
+      "mcp__MiniMax__understand_image"
+    ]
+  }
+}

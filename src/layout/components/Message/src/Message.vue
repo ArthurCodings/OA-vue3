@@ -106,32 +106,67 @@ onMounted(() => {
   .message-item {
     display: flex;
     align-items: center;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--el-border-color-light);
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 4px;
+
+    &:hover {
+      background: #f5f7fa;
+    }
 
     &:last-child {
       border: none;
     }
 
     .message-icon {
-      width: 40px;
-      height: 40px;
-      margin: 0 20px 0 5px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 12px;
+      flex-shrink: 0;
+      object-fit: cover;
     }
 
     .message-content {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
+      gap: 2px;
 
       .message-title {
-        margin-bottom: 5px;
+        font-size: 13px;
+        color: #1d2129;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .message-date {
-        font-size: 12px;
-        color: var(--el-text-color-secondary);
+        font-size: 11px;
+        color: #8f9db5;
       }
     }
+  }
+}
+
+// 未读消息脉冲动画
+:deep(.el-badge__content.is-dot) {
+  background: #f56c6c;
+  animation: badge-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
   }
 }
 </style>

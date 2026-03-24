@@ -137,34 +137,63 @@ $prefix-cls: #{$namespace}-menu;
     width: 100% !important;
     border-right: none;
 
-    // 设置选中时子标题的颜色
-    .is-active {
-      & > .#{$elNamespace}-sub-menu__title {
-        color: var(--left-menu-text-active-color) !important;
-      }
-    }
-
-    // 设置子菜单悬停的高亮和背景色
+    // 子菜单/菜单项基础样式
     .#{$elNamespace}-sub-menu__title,
     .#{$elNamespace}-menu-item {
+      height: 44px;
+      line-height: 44px;
+      margin: 2px 8px;
+      border-radius: 8px;
+      padding-left: 14px !important;
+      padding-right: 14px;
+      transition: all 0.2s ease;
+      position: relative;
+
+      // 左侧指示条
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%) scaleY(0);
+        width: 3px;
+        height: 20px;
+        background: var(--left-menu-bg-active-color);
+        border-radius: 0 2px 2px 0;
+        transition: transform 0.2s ease;
+      }
+
       &:hover {
         color: var(--left-menu-text-active-color) !important;
-        background-color: var(--left-menu-bg-color) !important;
+        background-color: rgba(255, 255, 255, 0.06) !important;
       }
     }
 
-    // 设置选中时的高亮背景和高亮颜色
+    // 选中菜单项：左侧指示条出现
     .#{$elNamespace}-menu-item.is-active {
       color: var(--left-menu-text-active-color) !important;
       background-color: var(--left-menu-bg-active-color) !important;
+
+      &::before {
+        transform: translateY(-50%) scaleY(1);
+        background: rgba(255, 255, 255, 0.9);
+      }
 
       &:hover {
         background-color: var(--left-menu-bg-active-color) !important;
       }
     }
 
-    .#{$elNamespace}-menu-item.is-active {
-      position: relative;
+    // 子菜单选中标题
+    .is-active {
+      & > .#{$elNamespace}-sub-menu__title {
+        color: var(--left-menu-text-active-color) !important;
+
+        &::before {
+          transform: translateY(-50%) scaleY(1);
+          background: rgba(255, 255, 255, 0.9);
+        }
+      }
     }
 
     // 设置子菜单的背景颜色
@@ -179,6 +208,13 @@ $prefix-cls: #{$namespace}-menu;
   // 折叠时的最小宽度
   :deep(.#{$elNamespace}-menu--collapse) {
     width: var(--left-menu-min-width);
+
+    .#{$elNamespace}-sub-menu__title,
+    .#{$elNamespace}-menu-item {
+      margin: 2px 4px;
+      padding-left: 0 !important;
+      justify-content: center;
+    }
 
     & > .is-active,
     & > .is-active > .#{$elNamespace}-sub-menu__title {
@@ -243,19 +279,44 @@ $prefix-cls: #{$namespace}-menu-popper;
 
 .#{$prefix-cls}--vertical,
 .#{$prefix-cls}--horizontal {
-  // 设置选中时子标题的颜色
-  .is-active {
-    & > .el-sub-menu__title {
+  .el-sub-menu__title,
+  .el-menu-item {
+    height: 44px;
+    line-height: 44px;
+    margin: 2px 8px;
+    border-radius: 8px;
+    padding-left: 14px !important;
+    transition: all 0.2s ease;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%) scaleY(0);
+      width: 3px;
+      height: 20px;
+      background: var(--left-menu-bg-active-color);
+      border-radius: 0 2px 2px 0;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
       color: var(--left-menu-text-active-color) !important;
+      background-color: rgba(255, 255, 255, 0.06) !important;
     }
   }
 
-  // 设置子菜单悬停的高亮和背景色
-  .el-sub-menu__title,
-  .el-menu-item {
-    &:hover {
+  // 选中时子标题的颜色
+  .is-active {
+    & > .el-sub-menu__title {
       color: var(--left-menu-text-active-color) !important;
-      background-color: var(--left-menu-bg-color) !important;
+
+      &::before {
+        transform: translateY(-50%) scaleY(1);
+        background: rgba(255, 255, 255, 0.9);
+      }
     }
   }
 
@@ -263,6 +324,11 @@ $prefix-cls: #{$namespace}-menu-popper;
   .el-menu-item.is-active {
     position: relative;
     background-color: var(--left-menu-bg-active-color) !important;
+
+    &::before {
+      transform: translateY(-50%) scaleY(1);
+      background: rgba(255, 255, 255, 0.9);
+    }
 
     &:hover {
       background-color: var(--left-menu-bg-active-color) !important;
